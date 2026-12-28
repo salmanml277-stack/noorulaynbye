@@ -238,7 +238,7 @@ export default function App() {
                     {memoryVideo.sources.map(source => <source key={source.type} src={source.src} type={source.type}/>)}
                     Your browser does not support embedded video.
                   </video>
-                  <a className="memory-video-link" href={memoryVideo.sources[0].src} download="noor-moment.mp4">Save a copy <ArrowRight size={12}/></a>
+                  <a className="memory-video-link" href={memoryVideo.sources[1].src} download="noor-moment.mp4">Save a copy <ArrowRight size={12}/></a>
                   <figcaption>{memoryVideo.caption}<span>PLAY WHEN YOU CHOOSE</span></figcaption>
                 </motion.figure>
               </div>
