@@ -303,13 +303,8 @@ body{
 .closing-section{background:#161019}
 .closing-sun{border-color:rgba(236,205,156,.55);box-shadow:0 0 42px rgba(226,183,131,.14),inset 0 0 18px rgba(226,183,131,.06)}
 .footer{border-top-color:rgba(220,192,202,.13)}
-.nav-install{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:10px 13px;border:1px solid rgba(229,196,148,.32);border-radius:30px;color:#ead9c8;background:rgba(222,185,151,.08);font-size:10px;cursor:pointer;transition:background .2s,border-color .2s,transform .2s}
-.nav-install:hover{transform:translateY(-1px);border-color:rgba(229,196,148,.58);background:rgba(222,185,151,.14)}
-.offline-banner{position:fixed;z-index:50;right:16px;bottom:16px;display:flex;align-items:center;gap:9px;padding:11px 15px;border:1px solid rgba(229,196,148,.28);border-radius:28px;color:#eee2db;background:rgba(24,18,26,.94);box-shadow:0 12px 40px rgba(0,0,0,.35);backdrop-filter:blur(16px);font:10px var(--mono);letter-spacing:.02em}
-.offline-banner span{width:7px;height:7px;border-radius:50%;background:#e0b881;box-shadow:0 0 12px rgba(224,184,129,.65)}
 @media(max-width:640px){
   .nav{background:rgba(13,10,18,.97)}
-  .nav-install{justify-content:center;margin-top:8px;padding:13px}
   .hero:before{opacity:.12}
   .memory-video{aspect-ratio:16/9}
 }
