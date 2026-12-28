@@ -1,0 +1,13 @@
+{
+  "name": "Noorul Ayn — Broken but Beautiful",
+  "short_name": "Noorul Ayn",
+  "description": "A quiet story about feelings, healing, acceptance, and peace.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0b0b12",
+  "theme_color": "#0b0b12",
+  "icons": [
+    { "src": "./favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
