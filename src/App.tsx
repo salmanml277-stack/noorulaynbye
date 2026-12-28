@@ -204,6 +204,46 @@ export default function App() {
               ))}
             </div>
             <p className="image-note">Atmospheric art only; these images are not presented as documentary memories.</p>
+            <div className="gallery-section" id="gallery">
+              <div className="section-heading reveal"><h2>Memories belong<br/><em>to their keepers.</em></h2><p>Some days live on in a photograph, a line of handwriting, a passing moment. These are kept here with tenderness, not expectation.</p></div>
+              <p className="memory-gallery-note"><ShieldCheck size={15}/> Shared with permission. The video is never played automatically.</p>
+              <div className="memories-gallery" aria-label="Personal memories">
+                {memoryGallery.map((image, index) => (
+                  <motion.figure
+                    className={`memory-card-3d memory-card-${index + 1}`}
+                    key={image.src}
+                    initial={reduceMotion ? false : { opacity: 0, y: 38, rotateY: index % 2 ? 9 : -9 }}
+                    whileInView={{ opacity: 1, y: 0, rotateY: 0 }}
+                    whileHover={reduceMotion ? undefined : { y: -8, rotateX: -3, rotateY: index % 2 ? 4 : -4, scale: 1.015 }}
+                    viewport={{ once: true, amount: 0.18 }}
+                    transition={{ duration: reduceMotion ? 0 : 0.75, delay: reduceMotion ? 0 : (index % 4) * 0.08, ease: 'easeOut' }}
+                  >
+                    <button className="memory-photo" onClick={() => setLightbox({ src: image.src, alt: image.alt })} aria-label={`Open memory ${index + 1}: ${image.alt}`}>
+                      <img src={image.src} alt={image.alt} loading="lazy" decoding="async"/>
+                      <span className="memory-photo-shade"/>
+                      <span className="memory-photo-index">MEMORY · {String(index + 1).padStart(2, '0')}</span>
+                    </button>
+                    <figcaption>{image.caption}</figcaption>
+                  </motion.figure>
+                ))}
+                <motion.figure
+                  className="memory-card-3d memory-video-card"
+                  initial={reduceMotion ? false : { opacity: 0, y: 38, rotateY: 7 }}
+                  whileInView={{ opacity: 1, y: 0, rotateY: 0 }}
+                  whileHover={reduceMotion ? undefined : { y: -8, rotateX: -3, rotateY: 3, scale: 1.015 }}
+                  viewport={{ once: true, amount: 0.18 }}
+                  transition={{ duration: reduceMotion ? 0 : 0.75, ease: 'easeOut' }}
+                >
+                  <video className="memory-video" controls playsInline preload="metadata" aria-label={memoryVideo.alt}>
+                    {memoryVideo.sources.map(source => <source key={source.type} src={source.src} type={source.type}/>)}
+                    Your browser does not support embedded video.
+                  </video>
+                  <a className="memory-video-link" href={memoryVideo.sources[1].src} download="noor-moment.mp4">Save a copy <ArrowRight size={12}/></a>
+                  <figcaption>{memoryVideo.caption}<span>PLAY WHEN YOU CHOOSE</span></figcaption>
+                </motion.figure>
+              </div>
+              <p className="memory-gallery-foot">A quiet collection of moments. No response or interpretation is asked for.</p>
+            </div>
           </div>
         </section>
 
@@ -240,53 +280,9 @@ export default function App() {
           <div className="rain" aria-hidden="true"/>
         </section>
 
-        <section className="gallery-section section" id="gallery">
-          <div className="wrap">
-            <p className="section-label reveal"><span>05</span> / MEMORIES, HELD GENTLY</p>
-            <div className="section-heading reveal"><h2>Memories belong<br/><em>to their keepers.</em></h2><p>Some days live on in a photograph, a line of handwriting, a passing moment. These are kept here with tenderness, not expectation.</p></div>
-            <p className="memory-gallery-note"><ShieldCheck size={15}/> Shared with permission. The video is never played automatically.</p>
-            <div className="memories-gallery" aria-label="Personal memories">
-              {memoryGallery.map((image, index) => (
-                <motion.figure
-                  className={`memory-card-3d memory-card-${index + 1}`}
-                  key={image.src}
-                  initial={reduceMotion ? false : { opacity: 0, y: 38, rotateY: index % 2 ? 9 : -9 }}
-                  whileInView={{ opacity: 1, y: 0, rotateY: 0 }}
-                  whileHover={reduceMotion ? undefined : { y: -8, rotateX: -3, rotateY: index % 2 ? 4 : -4, scale: 1.015 }}
-                  viewport={{ once: true, amount: 0.18 }}
-                  transition={{ duration: reduceMotion ? 0 : 0.75, delay: reduceMotion ? 0 : (index % 4) * 0.08, ease: 'easeOut' }}
-                >
-                  <button className="memory-photo" onClick={() => setLightbox({ src: image.src, alt: image.alt })} aria-label={`Open memory ${index + 1}: ${image.alt}`}>
-                    <img src={image.src} alt={image.alt} loading="lazy" decoding="async"/>
-                    <span className="memory-photo-shade"/>
-                    <span className="memory-photo-index">MEMORY · {String(index + 1).padStart(2, '0')}</span>
-                  </button>
-                  <figcaption>{image.caption}</figcaption>
-                </motion.figure>
-              ))}
-              <motion.figure
-                className="memory-card-3d memory-video-card"
-                initial={reduceMotion ? false : { opacity: 0, y: 38, rotateY: 7 }}
-                whileInView={{ opacity: 1, y: 0, rotateY: 0 }}
-                whileHover={reduceMotion ? undefined : { y: -8, rotateX: -3, rotateY: 3, scale: 1.015 }}
-                viewport={{ once: true, amount: 0.18 }}
-                transition={{ duration: reduceMotion ? 0 : 0.75, ease: 'easeOut' }}
-              >
-                <video className="memory-video" controls playsInline preload="metadata" aria-label={memoryVideo.alt}>
-                  {memoryVideo.sources.map(source => <source key={source.type} src={source.src} type={source.type}/>)}
-                  Your browser does not support embedded video.
-                </video>
-                <a className="memory-video-link" href={memoryVideo.sources[1].src} download="noor-moment.mp4">Save a copy <ArrowRight size={12}/></a>
-                <figcaption>{memoryVideo.caption}<span>PLAY WHEN YOU CHOOSE</span></figcaption>
-              </motion.figure>
-            </div>
-            <p className="memory-gallery-foot">A quiet collection of moments. No response or interpretation is asked for.</p>
-          </div>
-        </section>
-
         <section className="timeline-section section" id="timeline">
           <div className="wrap">
-            <p className="section-label reveal"><span>06</span> / A PERSONAL TIMELINE</p>
+            <p className="section-label reveal"><span>05</span> / A PERSONAL TIMELINE</p>
             <div className="section-heading reveal">
               <h2>Only the moments<br/><em>you know are true.</em></h2>
               <p>Start with your own recollections. Dates and details are left blank until you add them; these notes stay in this browser.</p>
@@ -321,7 +317,7 @@ export default function App() {
         <section className="healing-section section" id="healing">
           <div className="wrap healing-layout">
             <div className="healing-copy reveal">
-              <p className="section-label"><span>07</span> / HEALING & ACCEPTANCE</p>
+              <p className="section-label"><span>06</span> / HEALING & ACCEPTANCE</p>
               <h2>Some things mend<br/><em>in their own time.</em></h2>
               <p>Healing is not forgetting, and it does not need an audience. It can be a quiet decision to care for your own life while wishing someone well from a respectful distance.</p>
               <p className="healing-affirmation"><Flower2 size={17}/> May your dedication lead you towards everything you dream of.</p>
@@ -337,7 +333,7 @@ export default function App() {
 
         <section className="letter-section section" id="letter">
           <div className="wrap">
-            <p className="section-label reveal"><span>08</span> / UNSPOKEN FEELINGS</p>
+            <p className="section-label reveal"><span>07</span> / UNSPOKEN FEELINGS</p>
             <div className="letter-heading reveal"><h2>Words I couldn't<br/><em>say out loud.</em></h2><p>A letter shared without expectation. Open it only if you wish.</p></div>
             <div className={`envelope-wrap ${letterOpen ? 'is-open' : ''}`}>
               <button className="envelope" aria-expanded={letterOpen} aria-controls="letter-paper" onClick={() => setLetterOpen(open => !open)}>
@@ -364,7 +360,7 @@ export default function App() {
 
         <section className="never-said-section section" id="never-said">
           <div className="wrap">
-            <p className="section-label reveal"><span>09</span> / NEVER SAID</p>
+            <p className="section-label reveal"><span>08</span> / NEVER SAID</p>
             <div className="section-heading reveal">
               <h2>Some words found<br/><em>a page to rest on.</em></h2>
               <p>Five letters, kept here as editable words in English and Tamil. Read only what you choose; nothing asks for a reply.</p>
