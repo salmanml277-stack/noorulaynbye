@@ -16,6 +16,7 @@ A responsive cinematic story about difficult feelings, sincere support, healing,
 - A responsive, animated memories gallery with the approved photographs and a user-controlled video. Images are optimized as WebP and loaded lazily.
 - A “Never Said” collection with bilingual English/Tamil letters and additional memory images.
 - Keyboard-friendly navigation, visible focus states, and reduced-motion alternatives.
+- Installable PWA experience with offline shell fallback, install shortcuts, and a live offline indicator. Large personal videos stay on the network path so offline caching does not consume unnecessary device storage.
 - GitHub Pages deployment through `.github/workflows/deploy.yml`.
 
 ## Privacy and consent

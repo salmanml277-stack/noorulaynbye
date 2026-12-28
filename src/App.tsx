@@ -4,7 +4,7 @@ import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import {
-  ArrowDown, ArrowLeft, ArrowRight, BookHeart, Check, ChevronDown,
+  ArrowDown, ArrowLeft, ArrowRight, BookHeart, Check, ChevronDown, Download,
   Flower2, Heart, LockKeyhole, Menu, Plus, ShieldCheck, Sparkles,
   X,
 } from 'lucide-react'
@@ -12,6 +12,10 @@ import { chapters, closingLines, galleryImages, letter, memoryGallery, memoryVid
 import { neverSaidLetters } from './data/letters'
 
 type Milestone = { id: string; date: string; title: string; note: string }
+type InstallPromptEvent = Event & {
+  prompt: () => Promise<void>
+  userChoice: Promise<{ outcome: 'accepted' | 'dismissed'; platform: string }>
+}
 
 const MILESTONES_KEY = 'project-noor-milestones-v1'
 const HeartScene = lazy(() => import('./scenes/HeartScene'))
@@ -53,6 +57,8 @@ export default function App() {
   const [milestoneNote, setMilestoneNote] = useState('')
   const [lightbox, setLightbox] = useState<{ src: string; alt: string } | null>(null)
   const [notice, setNotice] = useState('')
+  const [installPrompt, setInstallPrompt] = useState<InstallPromptEvent | null>(null)
+  const [isOffline, setIsOffline] = useState(!navigator.onLine)
   const lightboxClose = useRef<HTMLButtonElement>(null)
   const activeLetter = neverSaidLetters.find(item => item.id === selectedLetterId) || neverSaidLetters[0]
 
@@ -79,6 +85,25 @@ export default function App() {
       setNotice('This browser could not save. Check available storage and try again.')
     }
   }, [milestones])
+
+  useEffect(() => {
+    const updateConnection = () => setIsOffline(!navigator.onLine)
+    const offerInstall = (event: Event) => {
+      event.preventDefault()
+      setInstallPrompt(event as InstallPromptEvent)
+    }
+    const installed = () => setInstallPrompt(null)
+    window.addEventListener('online', updateConnection)
+    window.addEventListener('offline', updateConnection)
+    window.addEventListener('beforeinstallprompt', offerInstall)
+    window.addEventListener('appinstalled', installed)
+    return () => {
+      window.removeEventListener('online', updateConnection)
+      window.removeEventListener('offline', updateConnection)
+      window.removeEventListener('beforeinstallprompt', offerInstall)
+      window.removeEventListener('appinstalled', installed)
+    }
+  }, [])
 
   useEffect(() => {
     if (!lightbox) return
@@ -117,6 +142,16 @@ export default function App() {
     setNotice('Your timeline was updated in this browser.')
   }
 
+  async function installApp() {
+    if (!installPrompt) return
+    try {
+      await installPrompt.prompt()
+      await installPrompt.userChoice
+    } finally {
+      setInstallPrompt(null)
+    }
+  }
+
   return (
     <>
       <a className="skip-link" href="#main">Skip to story</a>
@@ -130,9 +165,12 @@ export default function App() {
         </button>
         <nav className={menuOpen ? 'nav open' : 'nav'} aria-label="Main navigation">
           {navigation.map(([label, href]) => <a key={href} href={href} onClick={() => setMenuOpen(false)}>{label}</a>)}
+          {installPrompt && <button className="nav-install" type="button" onClick={() => void installApp()}><Download size={14}/> Install app</button>}
           <a className="nav-cta" href="#gallery" onClick={() => setMenuOpen(false)}>Held in memory <ArrowRight size={14}/></a>
         </nav>
       </header>
+
+      {isOffline && <div className="offline-banner" role="status"><span aria-hidden="true"/> Offline mode · saved pages remain available</div>}
 
       <main id="main">
         <section className="hero" id="top">
