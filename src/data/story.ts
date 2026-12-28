@@ -103,8 +103,8 @@ export const memoryGallery = [
 
 export const memoryVideo = {
   sources: [
-    { src: `${import.meta.env.BASE_URL}media/noor-moment.webm`, type: 'video/webm' },
     { src: `${import.meta.env.BASE_URL}media/noor-moment.mp4`, type: 'video/mp4' },
+    { src: `${import.meta.env.BASE_URL}media/noor-moment.webm`, type: 'video/webm' },
   ],
   alt: 'A personal video shared with permission.',
   caption: 'A moving memory',
