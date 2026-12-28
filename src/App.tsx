@@ -240,87 +240,9 @@ export default function App() {
           <div className="rain" aria-hidden="true"/>
         </section>
 
-        <section className="timeline-section section" id="timeline">
-          <div className="wrap">
-            <p className="section-label reveal"><span>05</span> / A PERSONAL TIMELINE</p>
-            <div className="section-heading reveal">
-              <h2>Only the moments<br/><em>you know are true.</em></h2>
-              <p>Start with your own recollections. Dates and details are left blank until you add them; these notes stay in this browser.</p>
-            </div>
-            <div className="timeline-box reveal">
-              {milestones.length ? (
-                <div className="timeline-list">
-                  {milestones.map((item, index) => (
-                    <article className="timeline-item" key={item.id}>
-                      <span className="timeline-marker">{String(index + 1).padStart(2, '0')}</span>
-                      <div>{item.date && <time className="timeline-date">{item.date}</time>}<h3>{item.title}</h3>{item.note && <p>{item.note}</p>}</div>
-                      <button className="icon-button" aria-label={`Remove ${item.title}`} onClick={() => setMilestones(current => current.filter(entry => entry.id !== item.id))}><X size={16}/></button>
-                    </article>
-                  ))}
-                </div>
-              ) : (
-                <div className="timeline-empty"><span className="empty-symbol"><Sparkles size={19}/></span><h3>A timeline without assumptions.</h3><p>Add a real milestone when it feels right. No dates, shared moments or private details have been filled in.</p></div>
-              )}
-              {milestoneOpen ? (
-                <form className="milestone-form" onSubmit={saveMilestone}>
-                  <label>Date or chapter<input value={milestoneDate} onChange={event => setMilestoneDate(event.target.value)} maxLength={80} placeholder="Optional"/></label>
-                  <label>What do you remember?<input required value={milestoneTitle} onChange={event => setMilestoneTitle(event.target.value)} maxLength={100} placeholder="Use your own words"/></label>
-                  <label className="wide-field">A note, if you wish<textarea value={milestoneNote} onChange={event => setMilestoneNote(event.target.value)} maxLength={400} rows={2}/></label>
-                  <div className="form-actions"><button className="button quiet" type="button" onClick={() => setMilestoneOpen(false)}>Cancel</button><button className="button primary" type="submit"><Check size={14}/> Save privately</button></div>
-                </form>
-              ) : <button className="add-milestone" onClick={() => setMilestoneOpen(true)}><Plus size={16}/> Add a real moment</button>}
-            </div>
-            <p className="live-notice" role="status" aria-live="polite">{notice}</p>
-          </div>
-        </section>
-
-        <section className="healing-section section" id="healing">
-          <div className="wrap healing-layout">
-            <div className="healing-copy reveal">
-              <p className="section-label"><span>06</span> / HEALING & ACCEPTANCE</p>
-              <h2>Some things mend<br/><em>in their own time.</em></h2>
-              <p>Healing is not forgetting, and it does not need an audience. It can be a quiet decision to care for your own life while wishing someone well from a respectful distance.</p>
-              <p className="healing-affirmation"><Flower2 size={17}/> May your dedication lead you towards everything you dream of.</p>
-              <p className="healing-affirmation"><Sparkles size={17}/> Keep learning. Keep growing. Believe in yourself.</p>
-              <p className="healing-affirmation"><Heart size={17}/> Your future deserves all the effort you are putting into it.</p>
-            </div>
-            <button className="healing-image reveal" onClick={() => setLightbox({ src: galleryImages[1].src, alt: galleryImages[1].alt })} aria-label="View a white rose and falling petals">
-              <img src={galleryImages[1].src} alt="A pale rose with petals falling softly against a dark background" loading="lazy" decoding="async"/>
-              <span className="image-label">GENTLENESS CAN COEXIST WITH LETTING GO</span>
-            </button>
-          </div>
-        </section>
-
-        <section className="letter-section section" id="letter">
-          <div className="wrap">
-            <p className="section-label reveal"><span>07</span> / UNSPOKEN FEELINGS</p>
-            <div className="letter-heading reveal"><h2>Words I couldn't<br/><em>say out loud.</em></h2><p>A letter shared without expectation. Open it only if you wish.</p></div>
-            <div className={`envelope-wrap ${letterOpen ? 'is-open' : ''}`}>
-              <button className="envelope" aria-expanded={letterOpen} aria-controls="letter-paper" onClick={() => setLetterOpen(open => !open)}>
-                <span className="envelope-back"/><span className="envelope-paper"><span>For you, with honesty</span></span><span className="envelope-flap"/><span className="envelope-front"/><span className="envelope-seal"><Heart size={17}/></span>
-              </button>
-              <button className="letter-toggle" onClick={() => setLetterOpen(open => !open)} aria-expanded={letterOpen}>
-                {letterOpen ? 'Fold this letter' : 'Open the letter'} <ChevronDown size={15}/>
-              </button>
-            </div>
-            <AnimatePresence initial={false}>
-              {letterOpen && (
-                <motion.article id="letter-paper" className="letter-paper" initial={reduceMotion ? false : { opacity: 0, y: 22, height: 0 }} animate={{ opacity: 1, y: 0, height: 'auto' }} exit={reduceMotion ? undefined : { opacity: 0, y: 15, height: 0 }} transition={{ duration: reduceMotion ? 0 : 0.6, ease: 'easeOut' }}>
-                  <div className="letter-paper-inner">
-                    <p className="letter-to">{letter.greeting}</p>
-                    {letter.paragraphs.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
-                    <p className="letter-signoff">{letter.signoff}<br/><span>— {letter.signature}</span></p>
-                    <p className="letter-boundary"><LockKeyhole size={14}/> {letter.boundary}</p>
-                  </div>
-                </motion.article>
-              )}
-            </AnimatePresence>
-          </div>
-        </section>
-
         <section className="gallery-section section" id="gallery">
           <div className="wrap">
-            <p className="section-label reveal"><span>08</span> / MEMORIES, HELD GENTLY</p>
+            <p className="section-label reveal"><span>05</span> / MEMORIES, HELD GENTLY</p>
             <div className="section-heading reveal"><h2>Memories belong<br/><em>to their keepers.</em></h2><p>Some days live on in a photograph, a line of handwriting, a passing moment. These are kept here with tenderness, not expectation.</p></div>
             <p className="memory-gallery-note"><ShieldCheck size={15}/> Shared with permission. The video is never played automatically.</p>
             <div className="memories-gallery" aria-label="Personal memories">
@@ -359,6 +281,84 @@ export default function App() {
               </motion.figure>
             </div>
             <p className="memory-gallery-foot">A quiet collection of moments. No response or interpretation is asked for.</p>
+          </div>
+        </section>
+
+        <section className="timeline-section section" id="timeline">
+          <div className="wrap">
+            <p className="section-label reveal"><span>06</span> / A PERSONAL TIMELINE</p>
+            <div className="section-heading reveal">
+              <h2>Only the moments<br/><em>you know are true.</em></h2>
+              <p>Start with your own recollections. Dates and details are left blank until you add them; these notes stay in this browser.</p>
+            </div>
+            <div className="timeline-box reveal">
+              {milestones.length ? (
+                <div className="timeline-list">
+                  {milestones.map((item, index) => (
+                    <article className="timeline-item" key={item.id}>
+                      <span className="timeline-marker">{String(index + 1).padStart(2, '0')}</span>
+                      <div>{item.date && <time className="timeline-date">{item.date}</time>}<h3>{item.title}</h3>{item.note && <p>{item.note}</p>}</div>
+                      <button className="icon-button" aria-label={`Remove ${item.title}`} onClick={() => setMilestones(current => current.filter(entry => entry.id !== item.id))}><X size={16}/></button>
+                    </article>
+                  ))}
+                </div>
+              ) : (
+                <div className="timeline-empty"><span className="empty-symbol"><Sparkles size={19}/></span><h3>A timeline without assumptions.</h3><p>Add a real milestone when it feels right. No dates, shared moments or private details have been filled in.</p></div>
+              )}
+              {milestoneOpen ? (
+                <form className="milestone-form" onSubmit={saveMilestone}>
+                  <label>Date or chapter<input value={milestoneDate} onChange={event => setMilestoneDate(event.target.value)} maxLength={80} placeholder="Optional"/></label>
+                  <label>What do you remember?<input required value={milestoneTitle} onChange={event => setMilestoneTitle(event.target.value)} maxLength={100} placeholder="Use your own words"/></label>
+                  <label className="wide-field">A note, if you wish<textarea value={milestoneNote} onChange={event => setMilestoneNote(event.target.value)} maxLength={400} rows={2}/></label>
+                  <div className="form-actions"><button className="button quiet" type="button" onClick={() => setMilestoneOpen(false)}>Cancel</button><button className="button primary" type="submit"><Check size={14}/> Save privately</button></div>
+                </form>
+              ) : <button className="add-milestone" onClick={() => setMilestoneOpen(true)}><Plus size={16}/> Add a real moment</button>}
+            </div>
+            <p className="live-notice" role="status" aria-live="polite">{notice}</p>
+          </div>
+        </section>
+
+        <section className="healing-section section" id="healing">
+          <div className="wrap healing-layout">
+            <div className="healing-copy reveal">
+              <p className="section-label"><span>07</span> / HEALING & ACCEPTANCE</p>
+              <h2>Some things mend<br/><em>in their own time.</em></h2>
+              <p>Healing is not forgetting, and it does not need an audience. It can be a quiet decision to care for your own life while wishing someone well from a respectful distance.</p>
+              <p className="healing-affirmation"><Flower2 size={17}/> May your dedication lead you towards everything you dream of.</p>
+              <p className="healing-affirmation"><Sparkles size={17}/> Keep learning. Keep growing. Believe in yourself.</p>
+              <p className="healing-affirmation"><Heart size={17}/> Your future deserves all the effort you are putting into it.</p>
+            </div>
+            <button className="healing-image reveal" onClick={() => setLightbox({ src: galleryImages[1].src, alt: galleryImages[1].alt })} aria-label="View a white rose and falling petals">
+              <img src={galleryImages[1].src} alt="A pale rose with petals falling softly against a dark background" loading="lazy" decoding="async"/>
+              <span className="image-label">GENTLENESS CAN COEXIST WITH LETTING GO</span>
+            </button>
+          </div>
+        </section>
+
+        <section className="letter-section section" id="letter">
+          <div className="wrap">
+            <p className="section-label reveal"><span>08</span> / UNSPOKEN FEELINGS</p>
+            <div className="letter-heading reveal"><h2>Words I couldn't<br/><em>say out loud.</em></h2><p>A letter shared without expectation. Open it only if you wish.</p></div>
+            <div className={`envelope-wrap ${letterOpen ? 'is-open' : ''}`}>
+              <button className="envelope" aria-expanded={letterOpen} aria-controls="letter-paper" onClick={() => setLetterOpen(open => !open)}>
+                <span className="envelope-back"/><span className="envelope-paper"><span>For you, with honesty</span></span><span className="envelope-flap"/><span className="envelope-front"/><span className="envelope-seal"><Heart size={17}/></span>
+              </button>
+              <button className="letter-toggle" onClick={() => setLetterOpen(open => !open)} aria-expanded={letterOpen}>
+                {letterOpen ? 'Fold this letter' : 'Open the letter'} <ChevronDown size={15}/>
+              </button>
+            </div>
+            <AnimatePresence initial={false}>
+              {letterOpen && (
+                <motion.article id="letter-paper" className="letter-paper" initial={reduceMotion ? false : { opacity: 0, y: 22, height: 0 }} animate={{ opacity: 1, y: 0, height: 'auto' }} exit={reduceMotion ? undefined : { opacity: 0, y: 15, height: 0 }} transition={{ duration: reduceMotion ? 0 : 0.6, ease: 'easeOut' }}>
+                  <div className="letter-paper-inner">
+                    <p className="letter-to">{letter.greeting}</p>
+                    {letter.paragraphs.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
+                    <p className="letter-signoff">{letter.signoff}<br/><span>— {letter.signature}</span></p>
+                    <p className="letter-boundary"><LockKeyhole size={14}/> {letter.boundary}</p>
+                  </div>
+                </motion.article>
+              )}
+            </AnimatePresence>
           </div>
         </section>
 
